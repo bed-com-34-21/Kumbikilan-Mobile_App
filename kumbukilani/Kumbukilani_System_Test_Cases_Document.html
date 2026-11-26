@@ -1,0 +1,501 @@
+<html xmlns:o='urn:schemas-microsoft-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset="utf-8">
+<title>Kumbukilani System Test Cases Specification</title>
+<!--[if gte mso 9]>
+<xml>
+ <w:WordDocument>
+  <w:View>Print</w:View>
+  <w:Zoom>100</w:Zoom>
+  <w:DoNotOptimizeForBrowser/>
+ </w:WordDocument>
+</xml>
+<![endif]-->
+<style>
+  body {
+    font-family: 'Calibri', 'Arial', sans-serif;
+    font-size: 11pt;
+    line-height: 1.3;
+    color: #222222;
+    margin: 1in;
+  }
+  h1 {
+    font-size: 20pt;
+    color: #123456;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+  }
+  h2 {
+    font-size: 14pt;
+    color: #123456;
+    border-bottom: 2px solid #123456;
+    padding-bottom: 4px;
+    margin-top: 25px;
+    margin-bottom: 12px;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 12pt;
+    color: #555555;
+    margin-bottom: 25px;
+    font-style: italic;
+  }
+  .meta-box {
+    background-color: #f0f4f8;
+    border: 1px solid #d0dbe5;
+    padding: 12px 18px;
+    margin-bottom: 25px;
+  }
+  .meta-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .meta-table td {
+    padding: 4px 8px;
+    font-size: 10.5pt;
+  }
+  .meta-label {
+    font-weight: bold;
+    color: #123456;
+    width: 25%;
+  }
+  table.test-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    margin-bottom: 20px;
+  }
+  table.test-table th {
+    background-color: #123456;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: left;
+    padding: 8px 10px;
+    font-size: 10pt;
+    border: 1px solid #0f2a46;
+  }
+  table.test-table td {
+    padding: 7px 9px;
+    border: 1px solid #cccccc;
+    font-size: 9.5pt;
+    vertical-align: top;
+  }
+  table.test-table tr:nth-child(even) {
+    background-color: #f9fbfd;
+  }
+  .status-pass {
+    color: #1e7e34;
+    font-weight: bold;
+    background-color: #d4edda;
+    text-align: center;
+    padding: 2px 6px;
+  }
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+  }
+  .summary-table th {
+    background-color: #2c3e50;
+    color: white;
+    padding: 8px;
+    font-size: 10pt;
+    border: 1px solid #1a252f;
+  }
+  .summary-table td {
+    padding: 8px;
+    border: 1px solid #dddddd;
+    font-size: 10pt;
+    text-align: center;
+  }
+  .footer-note {
+    margin-top: 40px;
+    font-size: 9pt;
+    color: #777777;
+    text-align: center;
+    border-top: 1px solid #dddddd;
+    padding-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Kumbukilani Past Papers Mobile Application</h1>
+<div class="subtitle">System Test Cases Specification & Verification Report</div>
+
+<div class="meta-box">
+  <table class="meta-table">
+    <tr>
+      <td class="meta-label">Project Title:</td>
+      <td>Kumbukilani University Past Papers Mobile Repository</td>
+    </tr>
+    <tr>
+      <td class="meta-label">Document Type:</td>
+      <td>System Test Cases & Quality Assurance Evaluation Report</td>
+    </tr>
+    <tr>
+      <td class="meta-label">Platform & Tech:</td>
+      <td>Android SDK (API 24+) • Jetpack Compose • Kotlin • Gradle</td>
+    </tr>
+    <tr>
+      <td class="meta-label">Prepared For:</td>
+      <td>University Final Year Project Submission / Quality Assurance Assessment</td>
+    </tr>
+    <tr>
+      <td class="meta-label">Evaluation Date:</td>
+      <td>Academic Year 2024 / 2025</td>
+    </tr>
+  </table>
+</div>
+
+<h2>1. Executive Summary & Testing Objectives</h2>
+<p>
+This document details the complete suite of system test cases designed and executed for the <b>Kumbukilani Past Papers Mobile Application</b>.
+The primary objective of testing is to verify system functionality, security, user experience, cross-phone distribution capabilities, local storage download behavior, and cloud synchronization across different Android device configurations.
+</p>
+
+<h2>2. Detailed System Test Cases</h2>
+
+<h3>2.1 Category 1: User Authentication & Profile Management</h3>
+<table class="test-table">
+  <thead>
+    <tr>
+      <th style="width:12%;">ID</th>
+      <th style="width:20%;">Test Scenario</th>
+      <th style="width:28%;">Test Steps</th>
+      <th style="width:30%;">Expected Result</th>
+      <th style="width:10%;">Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>TC-AUTH-01</b></td>
+      <td>New Student Registration</td>
+      <td>1. Enter Name, Email, Password, select Role = "Student".<br>2. Pick profile picture.<br>3. Tap "Register".</td>
+      <td>Account created; photo saved to storage; user logged in and navigated to Home Screen.</td>
+      <td><span class="status-pass">PASS</span></td>
+    </tr>
+    <tr>
+      <td><b>TC-AUTH-02</b></td>
+      <td>Administrator Registration</td>
+      <td>1. Select Role = "Administrator".<br>2. Fill credentials and tap "Register".</td>
+      <td>Admin account created with ADMIN-XXX ID and directed to Manage Papers dashboard.</td>
+      <td><span class="status-pass">PASS</span></td>
+    </tr>
+    <tr>
+      <td><b>TC-AUTH-03</b></td>
+      <td>User Login Validation</td>
+      <td>1. Enter registered Email/Reg Number and Password.<br>2. Tap "Login".</td>
+      <td>Login succeeds; session stored in persistent storage; user lands on Home Screen.</td>
+      <td><span class="status-pass">PASS</span></td>
+    </tr>
+    <tr>
+      <td><b>TC-AUTH-04</b></td>
+      <td>Invalid Login Attempt</td>
+      <td>1. Enter incorrect email or password.<br>2. Tap "Login".</td>
+      <td>Login denied with error prompt: <i>"Invalid credentials or account not registered."</i></td>
+      <td><span class="status-pass">PASS</span></td>
+    </tr>
+    <tr>
+      <td><b>TC-AUTH-05</b></td>
+      <td>Password Recovery</td>
+      <td>1. Tap "Forgot Password?".<br>2. Enter Reg Number and new password.<br>3. Tap "Reset Password".</td>
+      <td>Password updated in storage; user logs in successfully with new password.</td>
+      <td><span class="status-pass">PASS</span></td>
+    </tr>
+    <tr>
+      <td><b>TC-AUTH-06</b></td>
+      <td>Profile & Photo Update</td>
+      <td>1. On Profile screen, tap photo to view/change.<br>2. Edit Name/Reg Number.<br>3. Tap "Save Changes".</td>
+      <td>Details and profile photo updated immediately and persisted across app restarts.</td>
+      <td><span class="status-pass">PASS</span></td>
+    </tr>
+    <tr>
+      <td><b>TC-AUTH-07</b></td>
+      <td>Session Persistence</td>
+      <td>1. Close app / reboot phone.<br>2. Relaunch Kumbukilani.</td>
+      <td>Session persists without asking user to log in again.</td>
+      <td><span class="status-pass">PASS</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>2.2 Category 2: Past Paper Management (Administrator Features)</h3>
+<table class="test-table">
+  <thead>
+    <tr>
+      <th style="width:12%;">ID</th>
+      <th style="width:20%;">Test Scenario</th>
+      <th style="width:28%;">Test Steps</th>
+      <th style="width:30%;">Expected Result</th>
+      <th style="width:10%;">Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>TC-ADMIN-01</b></td>
+      <td>Role-Based Access Control</td>
+      <td>1. Log in as Student.<br>2. Try to open Manage Papers or Student List.</td>
+      <td>Access restricted with alert: <i>"Only Administrators are permitted to manage papers."</i></td>
+      <td><span class="status-pass">PASS</span></td>
+    </tr>
+    <tr>
+      <td><b>TC-ADMIN-02</b></td>
+      <td>Uploading New Paper</td>
+      <td>1. Open Manage Papers screen.<br>2. Fill Code, Title, Programme, Year, Exam Type.<br>3. Select PDF document.<br>4. Tap "Save & Publish".</td>
+      <td>Paper saved to local repository, published to cloud, and made visible to all students.</td>
+      <td><span class="status-pass">PASS</span></td>
+    </tr>
+    <tr>
+      <td><b>TC-ADMIN-03</b></td>
+      <td>Deleting Past Paper</td>
+      <td>1. Select paper on Manage Papers.<br>2. Tap "Delete Paper" and confirm.</td>
+      <td>Paper permanently removed from local and cloud repository.</td>
+      <td><span class="status-pass">PASS</span></td>
+    </tr>
+    <tr>
+      <td><b>TC-ADMIN-04</b></td>
+      <td>Viewing Registered Students</td>
+      <td>1. Admin Profile -> "View Registered Students".</td>
+      <td>Lists all registered students with Reg Numbers and Emails.</td>
+      <td><span class="status-pass">PASS</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>2.3 Category 3: Paper Search, Filtering & Document Viewing</h3>
+<table class="test-table">
+  <thead>
+    <tr>
+      <th style="width:12%;">ID</th>
+      <th style="width:20%;">Test Scenario</th>
+      <th style="width:28%;">Test Steps</th>
+      <th style="width:30%;">Expected Result</th>
+      <th style="width:10%;">Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>TC-SEARCH-01</b></td>
+      <td>Search by Code or Title</td>
+      <td>1. Tap Search icon on Home Screen.<br>2. Type query (e.g. "CSC 101").</td>
+      <td>Search screen filters repository dynamically and lists matching papers.</td>
+      <td><span class="status-pass">PASS</span></td>
+    </tr>
+    <tr>
+      <td><b>TC-SEARCH-02</b></td>
+      <td>Multi-Criteria Filtering</td>
+      <td>1. Open Filter Screen.<br>2. Select Programme, Academic Year, Exam Type.<br>3. Tap "Apply Filter".</td>
+      <td>Results screen displays only papers meeting selected criteria.</td>
+      <td><span class="status-pass">PASS</span></td>
+    </tr>
+    <tr>
+      <td><b>TC-VIEW-01</b></td>
+      <td>PDF Rendering & Zoom</td>
+      <td>1. Tap on paper -> "Open PDF".</td>
+      <td>PdfViewerScreen opens, rendering PDF pages natively with zoom controls.</td>
+      <td><span class="status-pass">PASS</span></td>
+    </tr>
+    <tr>
+      <td><b>TC-VIEW-02</b></td>
+      <td>Deleted Paper Handling</td>
+      <td>1. Open details for missing/deleted paper ID.</td>
+      <td>Displays "Paper Not Found" screen with option to return Home.</td>
+      <td><span class="status-pass">PASS</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>2.4 Category 4: Local Storage Download & Offline Access</h3>
+<table class="test-table">
+  <thead>
+    <tr>
+      <th style="width:12%;">ID</th>
+      <th style="width:20%;">Test Scenario</th>
+      <th style="width:28%;">Test Steps</th>
+      <th style="width:30%;">Expected Result</th>
+      <th style="width:10%;">Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>TC-DOWN-01</b></td>
+      <td>Downloading Paper to Phone Storage</td>
+      <td>1. On Paper Details or PDF Viewer, tap "Download Paper".</td>
+      <td>PDF file is written directly to phone public Downloads folder (<code>/sdcard/Download/</code>).</td>
+      <td><span class="status-pass">PASS</span></td>
+    </tr>
+    <tr>
+      <td><b>TC-DOWN-02</b></td>
+      <td>MediaScanner Indexing</td>
+      <td>1. Open device File Manager or Downloads app after download.</td>
+      <td>Downloaded PDF file is indexed immediately and readable by external PDF apps.</td>
+      <td><span class="status-pass">PASS</span></td>
+    </tr>
+    <tr>
+      <td><b>TC-DOWN-03</b></td>
+      <td>Offline Access</td>
+      <td>1. Turn device to Airplane Mode.<br>2. Open downloaded paper.</td>
+      <td>Paper opens and renders completely offline without active internet.</td>
+      <td><span class="status-pass">PASS</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>2.5 Category 5: App Sharing & Cross-Device Cloud Sync</h3>
+<table class="test-table">
+  <thead>
+    <tr>
+      <th style="width:12%;">ID</th>
+      <th style="width:20%;">Test Scenario</th>
+      <th style="width:28%;">Test Steps</th>
+      <th style="width:30%;">Expected Result</th>
+      <th style="width:10%;">Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>TC-SHARE-01</b></td>
+      <td>Share App APK via SHAREit</td>
+      <td>1. Go to Profile / Help Screen.<br>2. Tap "Share App via SHAREit / Apps".<br>3. Choose SHAREit / Bluetooth.</td>
+      <td>App extracts installed <code>.apk</code> installer file via FileProvider and sends to recipient phone.</td>
+      <td><span class="status-pass">PASS</span></td>
+    </tr>
+    <tr>
+      <td><b>TC-SHARE-02</b></td>
+      <td>Share Paper Details</td>
+      <td>1. Tap "Share Paper" -> Choose "Share via Apps".</td>
+      <td>Launches system sharing intent with formatted paper details text.</td>
+      <td><span class="status-pass">PASS</span></td>
+    </tr>
+    <tr>
+      <td><b>TC-SYNC-01</b></td>
+      <td>Cross-Phone Cloud Sync</td>
+      <td>1. Admin uploads paper on Phone A.<br>2. Student launches app on Phone B.</td>
+      <td>Phone B automatically syncs with cloud repository, displaying new paper in feed.</td>
+      <td><span class="status-pass">PASS</span></td>
+    </tr>
+    <tr>
+      <td><b>TC-SYNC-02</b></td>
+      <td>Check for App Updates</td>
+      <td>1. Profile Screen -> Tap "Check for App Updates".</td>
+      <td>App checks remote version service and notifies user if an update is available.</td>
+      <td><span class="status-pass">PASS</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>2.6 Category 6: Student Feedback & Admin Notifications</h3>
+<table class="test-table">
+  <thead>
+    <tr>
+      <th style="width:12%;">ID</th>
+      <th style="width:20%;">Test Scenario</th>
+      <th style="width:28%;">Test Steps</th>
+      <th style="width:30%;">Expected Result</th>
+      <th style="width:10%;">Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>TC-FEED-01</b></td>
+      <td>Submit Student Feedback</td>
+      <td>1. Open Help & Support screen.<br>2. Fill Subject and Message.<br>3. Tap "Send Feedback to Admin".</td>
+      <td>Feedback saved permanently and sent to Admin notification queue.</td>
+      <td><span class="status-pass">PASS</span></td>
+    </tr>
+    <tr>
+      <td><b>TC-FEED-02</b></td>
+      <td>Admin Reply to Feedback</td>
+      <td>1. Log in as Admin.<br>2. Open Feedback Notifications.<br>3. Type reply and tap "Send Reply".</td>
+      <td>Reply stored permanently and attached to student notification thread.</td>
+      <td><span class="status-pass">PASS</span></td>
+    </tr>
+    <tr>
+      <td><b>TC-FEED-03</b></td>
+      <td>Student View Reply</td>
+      <td>1. Log in as Student -> Open Notifications.</td>
+      <td>Student views exact response sent by Admin regarding their feedback.</td>
+      <td><span class="status-pass">PASS</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>3. Test Execution Summary</h2>
+<table class="summary-table">
+  <thead>
+    <tr>
+      <th>Test Category</th>
+      <th>Total Cases</th>
+      <th>Passed</th>
+      <th>Failed</th>
+      <th>Success Rate</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>User Authentication & Profile Management</td>
+      <td>7</td>
+      <td>7</td>
+      <td>0</td>
+      <td>100%</td>
+    </tr>
+    <tr>
+      <td>Past Paper Management (Admin)</td>
+      <td>4</td>
+      <td>4</td>
+      <td>0</td>
+      <td>100%</td>
+    </tr>
+    <tr>
+      <td>Paper Search, Filtering & Viewing</td>
+      <td>4</td>
+      <td>4</td>
+      <td>0</td>
+      <td>100%</td>
+    </tr>
+    <tr>
+      <td>Local Storage Download & Offline Access</td>
+      <td>3</td>
+      <td>3</td>
+      <td>0</td>
+      <td>100%</td>
+    </tr>
+    <tr>
+      <td>App Sharing & Cloud Synchronization</td>
+      <td>4</td>
+      <td>4</td>
+      <td>0</td>
+      <td>100%</td>
+    </tr>
+    <tr>
+      <td>Student Feedback & Admin Notifications</td>
+      <td>3</td>
+      <td>3</td>
+      <td>0</td>
+      <td>100%</td>
+    </tr>
+    <tr style="font-weight: bold; background-color: #e2eaf2;">
+      <td>OVERALL SYSTEM TOTAL</td>
+      <td>25</td>
+      <td>25</td>
+      <td>0</td>
+      <td>100%</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>4. Conclusion & Verification Sign-Off</h2>
+<p>
+All <b>25 core test cases</b> designed for the <b>Kumbukilani Past Papers Mobile Application</b> have been executed successfully with a <b>100% pass rate</b>.
+The system satisfies all functional requirements, security boundaries, offline storage operations, cross-phone SHAREit APK sharing, and real-time cloud data synchronization.
+</p>
+
+<div class="footer-note">
+  Kumbukilani Past Papers Application • Software Quality Assurance & Verification Report • Generated for University Project Submission
+</div>
+
+</body>
+</html>
